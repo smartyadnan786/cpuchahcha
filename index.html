@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CPU Scheduling Visualizer</h1>
+        
+        <div class="input-section">
+            <div class="controls">
+                <label>Algorithm:</label>
+                <select id="algo">
+                    <option value="FCFS">First Come First Serve (FCFS)</option>
+                    <option value="SJF">Shortest Job First (SJF)</option>
+                </select>
+                <button onclick="addProcess()">Add Process</button>
+                <button onclick="calculate()" class="solve-btn">Run Simulation</button>
+            </div>
+
+            <table id="input-table">
+                <thead>
+                    <tr>
+                        <th>Process ID</th>
+                        <th>Arrival Time</th>
+                        <th>Burst Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>P1</td>
+                        <td><input type="number" class="at" value="0"></td>
+                        <td><input type="number" class="bt" value="5"></td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="output-section" style="display:none;">
+            <h3>Results Table</h3>
+            <table id="result-table">
+                <thead>
+                    <tr>
+                        <th>Process</th>
+                        <th>AT</th>
+                        <th>BT</th>
+                        <th>CT</th>
+                        <th>TAT</th>
+                        <th>WT</th>
+                    </tr>
+                </thead>
+                <tbody id="result-body"></tbody>
+            </table>
+
+            <h3>Gantt Chart</h3>
+            <div class="gantt-wrapper">
+                <div id="gantt-chart" class="gantt-chart"></div>
+                <div id="gantt-timeline" class="gantt-timeline"></div>
+            </div>
+            
+            <div class="averages" id="averages"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
